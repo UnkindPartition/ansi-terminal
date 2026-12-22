@@ -1,4 +1,4 @@
-snapshot: lts-24.22 # GHC 9.10.3
+snapshot: lts-25.2 # GHC 9.12.5
 flags:
   ansi-terminal:
     example: false
