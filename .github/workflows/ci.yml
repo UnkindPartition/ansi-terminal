@@ -13,11 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cabal: ["3.8"]
+        cabal: ["3.10"]
         # no ghc-7.10.3 available
         ghc:
-          - "8.0.2"
-          - "8.2.2"
           - "8.4.4"
           - "8.6.5"
           - "8.8.4"
@@ -25,17 +23,16 @@ jobs:
           - "9.0.2"
           - "9.2.8"
           - "9.4.8"
+          - "9.6.7"
+          - "9.8.4"
+          - "9.10.3"
         include:
-          - ghc: "9.6.7"
-            cabal: "3.10"
-          - ghc: "9.8.4"
-            cabal: "3.10"
-          - ghc: "9.10.3"
-            cabal: "3.10"
-          - ghc: "9.12.2"
+          - ghc: "9.12.5"
             cabal: "3.14"
+          - ghc: "9.14.2"
+            cabal: "3.16"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: haskell-actions/setup@v2
         id: setup-haskell-cabal
         with:
@@ -43,7 +40,7 @@ jobs:
           cabal-version: ${{ matrix.cabal }}
       - run: cabal v2-update
       - run: cabal v2-freeze
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             ${{ steps.setup-haskell-cabal.outputs.cabal-store }}
@@ -57,41 +54,31 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cabal: ["3.8"]
-        # choco install ghc --version 7.10.3 is broken
+        cabal: ["3.10"]
         ghc:
-          - "7.10.3.2"
-          - "8.0.2"
-          - "8.2.2"
           - "8.4.4"
           - "8.6.5"
           - "8.8.4"
           - "8.10.7"
+          - "9.0.2"
+          - "9.2.8"
+          - "9.4.8"
+          - "9.6.7"
+          - "9.8.4"
+          - "9.10.3"
         winio: [false]
         include:
-          - ghc: "9.0.2"
-            cabal: "3.8"
-            winio: true
-          - ghc: "9.2.8"
-            cabal: "3.8"
-            winio: true
-          - ghc: "9.4.8"
-            cabal: "3.8"
-            winio: true
-          - ghc: "9.6.7"
-            cabal: "3.10"
-            winio: true
-          - ghc: "9.8.4"
-            cabal: "3.10"
-            winio: true
           - ghc: "9.10.3"
             cabal: "3.10"
             winio: true
-          - ghc: "9.12.2"
+          - ghc: "9.12.5"
             cabal: "3.14"
             winio: true
+          - ghc: "9.14.2"
+            cabal: "3.16"
+            winio: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: haskell-actions/setup@v2
         id: setup-haskell-cabal
         with:
@@ -99,7 +86,7 @@ jobs:
           cabal-version: ${{ matrix.cabal }}
       - run: cabal v2-update
       - run: cabal v2-freeze
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             ${{ steps.setup-haskell-cabal.outputs.cabal-store }}

@@ -1,0 +1,7 @@
+snapshot: nightly-2026-12-21 # GHC 9.14.2
+flags:
+  ansi-terminal:
+    example: false
+packages:
+- ansi-terminal
+- ansi-terminal-types
